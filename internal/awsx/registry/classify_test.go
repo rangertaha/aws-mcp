@@ -21,6 +21,13 @@ func TestClassify(t *testing.T) {
 		// readPrefixes and the operation defaulted to Mutating=true,
 		// incorrectly blocking it under AWS_READONLY=true.
 		{"FilterLogEvents", false, false},
+		// Read-verb names that change state.
+		{"TestFailover", true, false},
+		{"TestMigration", true, false},
+		{"TestInvokeMethod", true, false},
+		{"CheckoutLicense", true, false},
+		{"CheckpointDurableExecution", true, false},
+		{"TestEventPattern", false, false},
 		{"PutObject", true, false},
 		{"RunInstances", true, false},
 		{"DeleteBucket", true, true},

@@ -11,6 +11,20 @@ var readPrefixes = []string{
 	"Simulate", "Preview", "View",
 }
 
+// mutatingOperations are operations whose names start with a read verb but
+// that change state (a forced failover, a started migration, a license
+// checkout, a backend invocation), so they must not pass as read-only.
+var mutatingOperations = map[string]bool{
+	"TestFailover":               true,
+	"TestMigration":              true,
+	"TestInvokeMethod":           true,
+	"TestAlarm":                  true,
+	"CheckpointDurableExecution": true,
+	"CheckInLicense":             true,
+	"CheckoutLicense":            true,
+	"CheckoutBorrowLicense":      true,
+}
+
 // destructivePrefixes are write-operation verb prefixes classified as
 // destructive (delete/replace/disable semantics). Only consulted for
 // operations already classified as mutating.
@@ -28,6 +42,9 @@ var destructivePrefixes = []string{
 // genuinely safe operation under read-only mode) is an acceptable cost; a
 // false negative (allowing a mutating call through read-only mode) is not.
 func classify(operation string) (mutating, destructive bool) {
+	if mutatingOperations[operation] {
+		return true, false
+	}
 	for _, p := range readPrefixes {
 		if strings.HasPrefix(operation, p) {
 			return false, false
