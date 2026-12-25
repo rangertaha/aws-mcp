@@ -36,4 +36,4 @@ See [Services](services.md#adding-a-service).
 
 ## Releasing
 
-Releases are tag-triggered (GoReleaser via CI, `.goreleaser.yaml`); `make next`/`make bump` compute and tag the next version from conventional commits.
+Releases are started by hand on a version tag (GoReleaser via CI, `.goreleaser.yaml`); `make next`/`make bump` compute and tag the next version from conventional commits.
