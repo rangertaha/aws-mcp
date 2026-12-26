@@ -19,8 +19,7 @@ Docs: https://rangertaha.github.io/aws-mcp/
 
 ## Installation
 
-Download a binary for Linux, macOS or Windows (amd64 or arm64) from the
-[latest release](https://github.com/rangertaha/aws-mcp/releases/latest), or install it with Go
+There is no release with prebuilt binaries yet. Install it with Go
 
 ```sh
 go install github.com/rangertaha/aws-mcp/cmd/aws@latest

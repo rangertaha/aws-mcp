@@ -1,6 +1,14 @@
 # Install
 
-Prebuilt binaries are published on the [latest release](https://github.com/rangertaha/aws-mcp/releases/latest). Download the archive for your platform, extract the `aws` binary, and put it on your `PATH`.
+There is no release yet. Until there is one, install it with Go:
+
+```sh
+go install github.com/rangertaha/aws-mcp/cmd/aws@latest
+```
+
+## Prebuilt binaries
+
+Once there is a release, prebuilt binaries are published on the [latest release](https://github.com/rangertaha/aws-mcp/releases/latest). Download the archive for your platform, extract the `aws` binary, and put it on your `PATH`.
 
 | Platform | Architecture          | Download (latest)                                                                                                            |
 | -------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
